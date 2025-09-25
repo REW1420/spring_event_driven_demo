@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: spring-api-service
+  namespace: demo-api
+spec:
+  selector:
+    app: spring-api # Debe coincidir con la etiqueta del Deployment
+  ports:
+    - port: 8080 # Puerto interno del servicio
+      targetPort: 8080 # Puerto que expone el contenedor
+      nodePort: 30080 # Puerto externo en PC
+  type: NodePort # Permite acceder desde localhost:30080
